@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trygg veiledning for deg som har opplevd vold i nære relasjoner. Privat, konfidensiell samtale med erfaren veileder.">
+    <title>Trygg Veiledning — For deg som har opplevd vold i nære relasjoner</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ══════════════════════════════════════
+           DESIGN TOKENS
+           ══════════════════════════════════════ */
+        :root {
+            --sage: #8FAE8B;
+            --sage-light: #A8C5A4;
+            --sage-dim: rgba(143, 174, 139, 0.12);
+            --sage-dark: #3D6B3A;
+
+            --lavender: #B8A9C9;
+            --lavender-light: #D4C8E2;
+            --lavender-dim: rgba(184, 169, 201, 0.10);
+
+            --rose: #D4A5A5;
+            --rose-light: #E8C4C4;
+            --rose-dim: rgba(212, 165, 165, 0.12);
+
+            --warm-white: #FAF8F5;
+            --oat: #F3EDE4;
+            --cream: #F7F3EE;
+            --charcoal: #2E2E2E;
+            --charcoal-medium: #4A4A4A;
+            --charcoal-light: #555555;
+            --border: #D0C7BC;
+
+            --shadow-sm: 0 2px 8px rgba(61, 61, 61, 0.06);
+            --shadow-md: 0 4px 20px rgba(61, 61, 61, 0.08);
+
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 20px;
+
+            --font-heading: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Lato', 'Segoe UI', sans-serif;
+
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 48px;
+            --space-xl: 80px;
+            --space-xxl: 120px;
+
+            --exit-red: #C0392B;
+            --exit-red-hover: #A93226;
+        }
+
+        /* ══════════════════════════════════════
+           RESET & BASE
+           ══════════════════════════════════════ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 17px;
+            line-height: 1.8;
+            letter-spacing: 0.2px;
+            color: var(--charcoal);
+            background-color: var(--warm-white);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            color: var(--sage-dark);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--sage);
+        }
+
+        /* Focus styles */
+        :focus-visible {
+            outline: 2px solid var(--sage);
+            outline-offset: 3px;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            background: var(--sage);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            z-index: 10000;
+            font-size: 14px;
+            transition: top 0.3s ease;
+        }
+
+        .skip-link:focus {
+            top: 8px;
+        }
+
+        /* ══════════════════════════════════════
+           TYPOGRAPHY
+           ══════════════════════════════════════ */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: clamp(26px, 4vw, 38px);
+            letter-spacing: 0.3px;
+        }
+
+        h3 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .section-label {
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--sage-dark);
+            margin-bottom: var(--space-sm);
+        }
+
+        /* ══════════════════════════════════════
+           LAYOUT
+           ══════════════════════════════════════ */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        section {
+            padding: var(--space-xl) 0;
+        }
+
+        .bg-oat { background-color: var(--oat); }
+        .bg-sage-dim { background-color: var(--sage-dim); }
+
+        /* ══════════════════════════════════════
+           FADE-IN ON SCROLL
+           ══════════════════════════════════════ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in.delay-1 { transition-delay: 0.1s; }
+        .fade-in.delay-2 { transition-delay: 0.2s; }
+        .fade-in.delay-3 { transition-delay: 0.3s; }
+        .fade-in.delay-4 { transition-delay: 0.4s; }
+        .fade-in.delay-5 { transition-delay: 0.5s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        /* ══════════════════════════════════════
+           SAFETY BANNER
+           ══════════════════════════════════════ */
+        .safety-banner {
+            background: var(--oat);
+            padding: 10px var(--space-md);
+            text-align: center;
+            font-size: 14px;
+            color: var(--charcoal-medium);
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .safety-banner span {
+            display: inline-block;
+            max-width: 700px;
+        }
+
+        .safety-banner .close-btn {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--charcoal-light);
+            cursor: pointer;
+            padding: 4px 8px;
+            line-height: 1;
+        }
+
+        .safety-banner .close-btn:hover {
+            color: var(--charcoal);
+        }
+
+        /* ══════════════════════════════════════
+           NAVIGATION
+           ══════════════════════════════════════ */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 var(--space-md);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-heading);
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--charcoal);
+            letter-spacing: 0.3px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: var(--space-lg);
+            list-style: none;
+        }
+
+        .navbar-links a {
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: var(--charcoal-light);
+            padding: 4px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--sage);
+            transition: width 0.3s ease;
+        }
+
+        .navbar-links a:hover,
+        .navbar-links a.active {
+            color: var(--charcoal);
+        }
+
+        .navbar-links a:hover::after,
+        .navbar-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--charcoal);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 64px;
+            left: 0;
+            right: 0;
+            background: var(--warm-white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-md);
+        }
+
+        .mobile-menu.open {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px 0;
+            font-size: 16px;
+            color: var(--charcoal);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-links { display: none; }
+            .hamburger { display: flex; }
+        }
+
+        /* ══════════════════════════════════════
+           HERO
+           ══════════════════════════════════════ */
+        .hero {
+            position: relative;
+            padding: var(--space-xxl) 0;
+            overflow: hidden;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to bottom, var(--oat), var(--warm-white)),
+                url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1400&q=80') center/cover no-repeat;
+            background-blend-mode: normal;
+            z-index: 0;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1400&q=80') center/cover no-repeat;
+            opacity: 0.10;
+            filter: blur(2px) brightness(1.05);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--sage-dark);
+            margin-bottom: var(--space-md);
+        }
+
+        .hero h1 {
+            margin-bottom: var(--space-md);
+            color: var(--charcoal);
+        }
+
+        .hero-text {
+            font-size: 19px;
+            line-height: 1.9;
+            color: var(--charcoal-medium);
+            margin-bottom: var(--space-lg);
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--sage-dark);
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 32px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: background 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #2d5229;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            color: var(--sage-dark);
+            font-size: 14px;
+            padding: 14px 20px;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-bottom-color: var(--sage);
+        }
+
+        /* ══════════════════════════════════════
+           WAVE DIVIDER
+           ══════════════════════════════════════ */
+        .wave-divider {
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            margin-top: -1px;
+        }
+
+        .wave-divider svg {
+            display: block;
+            width: 100%;
+            height: 60px;
+        }
+
+        .wave-divider.flip {
+            transform: rotate(180deg);
+            margin-top: 0;
+            margin-bottom: -1px;
+        }
+
+        /* ══════════════════════════════════════
+           ABOUT
+           ══════════════════════════════════════ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: var(--space-lg);
+            align-items: center;
+        }
+
+        .about-image-wrap {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background: var(--oat);
+        }
+
+        .about-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.85) brightness(1.02);
+        }
+
+        .about-image-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(143, 174, 139, 0.08), transparent);
+        }
+
+        .about-text h2 {
+            margin-bottom: var(--space-md);
+        }
+
+        .about-text p {
+            margin-bottom: var(--space-sm);
+            color: var(--charcoal-medium);
+        }
+
+        .about-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: var(--space-md);
+        }
+
+        .badge {
+            background: var(--sage-dim);
+            color: var(--sage-dark);
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-image-wrap {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+
+        /* ══════════════════════════════════════
+           SERVICES
+           ══════════════════════════════════════ */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .service-card {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: var(--space-lg) var(--space-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--sage-dim);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-sm);
+        }
+
+        .service-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--sage-dark);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .service-card p {
+            font-size: 16px;
+            color: var(--charcoal-medium);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 900px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .services-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ══════════════════════════════════════
+           STATISTICS
+           ══════════════════════════════════════ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+            margin: var(--space-lg) 0;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: var(--space-md);
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 300;
+            color: var(--sage-dark);
+            line-height: 1.1;
+            margin-bottom: var(--space-xs);
+        }
+
+        .stat-desc {
+            font-size: 16px;
+            color: var(--charcoal-medium);
+            max-width: 260px;
+            margin: 0 auto;
+        }
+
+        .stats-footer {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 18px;
+            font-style: italic;
+            color: var(--charcoal-medium);
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-md);
+            }
+        }
+
+        /* ══════════════════════════════════════
+           PROCESS / TIMELINE
+           ══════════════════════════════════════ */
+        .timeline {
+            max-width: 640px;
+            margin: var(--space-lg) auto 0;
+        }
+
+        .timeline-step {
+            display: flex;
+            gap: var(--space-md);
+            padding-bottom: var(--space-lg);
+            position: relative;
+        }
+
+        .timeline-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-marker {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            background: var(--sage-dim);
+            border: 2px solid var(--sage-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 18px;
+            color: var(--sage-dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-step:not(:last-child) .timeline-marker::after {
+            content: '';
+            position: absolute;
+            top: 44px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1.5px;
+            height: calc(100% + var(--space-lg) - 44px);
+            background: var(--sage-light);
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .timeline-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 44px;
+            left: 21px;
+            width: 1.5px;
+            height: calc(100% - 44px);
+            background: var(--sage-light);
+            opacity: 0.4;
+        }
+
+        .timeline-content h3 {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .timeline-content p {
+            font-size: 16px;
+            color: var(--charcoal-medium);
+            line-height: 1.7;
+        }
+
+        /* ══════════════════════════════════════
+           THRESHOLD / REASSURANCE
+           ══════════════════════════════════════ */
+        .threshold-content {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .threshold-content h2 {
+            margin-bottom: var(--space-md);
+        }
+
+        .threshold-content > p {
+            font-size: 18px;
+            color: var(--charcoal-medium);
+            margin-bottom: var(--space-lg);
+            line-height: 2;
+        }
+
+        .reassurance-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: left;
+            max-width: 420px;
+            margin: 0 auto var(--space-lg);
+        }
+
+        .reassurance-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            color: var(--charcoal);
+        }
+
+        .reassurance-list .check {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            background: var(--sage-dim);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reassurance-list .check svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--sage-dark);
+            fill: none;
+            stroke-width: 2.5;
+        }
+
+        /* ══════════════════════════════════════
+           TESTIMONIALS
+           ══════════════════════════════════════ */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .testimonial-card {
+            background: var(--cream);
+            border-left: 3px solid var(--rose);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: var(--space-md) var(--space-md);
+        }
+
+        .testimonial-card blockquote {
+            font-family: var(--font-heading);
+            font-size: 19px;
+            font-style: italic;
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--charcoal);
+            margin-bottom: var(--space-sm);
+        }
+
+        .testimonial-card cite {
+            font-family: var(--font-body);
+            font-style: normal;
+            font-size: 14px;
+            color: var(--charcoal-medium);
+        }
+
+        .testimonials-disclaimer {
+            text-align: center;
+            font-size: 14px;
+            color: var(--charcoal-medium);
+            margin-top: var(--space-md);
+            font-style: italic;
+        }
+
+        @media (max-width: 900px) {
+            .testimonials-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ══════════════════════════════════════
+           CONTACT
+           ══════════════════════════════════════ */
+        .contact-section {
+            background: linear-gradient(135deg, var(--sage-dim), rgba(184, 169, 201, 0.06));
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            margin-bottom: var(--space-md);
+        }
+
+        .contact-info p {
+            color: var(--charcoal-medium);
+            margin-bottom: var(--space-md);
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+        }
+
+        .contact-method svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--sage-dark);
+            fill: none;
+            stroke-width: 1.5;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: var(--warm-white);
+            border-radius: var(--radius);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-sm);
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--charcoal);
+            background: var(--warm-white);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--sage);
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-note {
+            font-size: 14px;
+            color: var(--charcoal-medium);
+            margin-top: var(--space-sm);
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: var(--space-lg);
+        }
+
+        .form-success h3 {
+            font-family: var(--font-heading);
+            color: var(--sage-dark);
+            margin-bottom: var(--space-xs);
+        }
+
+        .form-success p {
+            color: var(--charcoal-light);
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+        }
+
+        /* ══════════════════════════════════════
+           FOOTER
+           ══════════════════════════════════════ */
+        .site-footer {
+            background: var(--charcoal);
+            color: rgba(255, 255, 255, 0.75);
+            padding: var(--space-xl) 0 var(--space-lg);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .site-footer h3 {
+            color: #fff;
+            font-family: var(--font-heading);
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: var(--space-sm);
+        }
+
+        .site-footer p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .crisis-links {
+            list-style: none;
+            margin-top: var(--space-sm);
+        }
+
+        .crisis-links li {
+            padding: 6px 0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .crisis-links a {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .crisis-links a:hover {
+            color: #fff;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-safety {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ══════════════════════════════════════
+           QUICK EXIT
+           ══════════════════════════════════════ */
+        .quick-exit {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            background: var(--exit-red);
+            color: #fff;
+            border: none;
+            border-radius: 28px;
+            padding: 12px 24px;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .quick-exit:hover {
+            background: var(--exit-red-hover);
+        }
+
+        .quick-exit svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.5;
+        }
+
+        @media (max-width: 600px) {
+            .quick-exit {
+                bottom: 16px;
+                right: 16px;
+                padding: 10px 18px;
+                font-size: 13px;
+            }
+        }
+
+        /* ══════════════════════════════════════
+           SECTION TEXT CENTERING
+           ══════════════════════════════════════ */
+        .text-center { text-align: center; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .section-header h2 {
+            margin-top: var(--space-xs);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Skip Navigation -->
+    <a href="#main-content" class="skip-link">Hopp til hovedinnhold</a>
+
+    <!-- ═══════════════════════════════════
+         SAFETY BANNER
+         ═══════════════════════════════════ -->
+    <div class="safety-banner" id="safetyBanner">
+        <span>Sikkerhetstips: Bruk privat nettlesing (Ctrl+Shift+N). Trykk <strong>Escape</strong> for å forlate siden raskt.</span>
+        <button class="close-btn" onclick="closeSafetyBanner()" aria-label="Lukk sikkerhetstips">&times;</button>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         NAVIGATION
+         ═══════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="navbar-brand">Trygg Veiledning</a>
+            <ul class="navbar-links">
+                <li><a href="#om-meg">Om meg</a></li>
+                <li><a href="#tjenester">Tjenester</a></li>
+                <li><a href="#prosess">Slik jobber vi</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Åpne meny" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#om-meg" onclick="closeMobileMenu()">Om meg</a>
+            <a href="#tjenester" onclick="closeMobileMenu()">Tjenester</a>
+            <a href="#prosess" onclick="closeMobileMenu()">Slik jobber vi</a>
+            <a href="#kontakt" onclick="closeMobileMenu()">Kontakt</a>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════
+         MAIN CONTENT
+         ═══════════════════════════════════ -->
+    <main id="main-content">
+
+        <!-- HERO -->
+        <section class="hero" id="hero">
+            <div class="hero-bg"></div>
+            <div class="container hero-content">
+                <p class="hero-label fade-in">Trygg veiledning for deg som har opplevd vold i nære relasjoner</p>
+                <h1 class="fade-in delay-1">Du fortjener å bli hørt</h1>
+                <p class="hero-text fade-in delay-2">
+                    Et trygt rom der du kan sette ord på det du har opplevd.<br>
+                    Sammen finner vi veien videre, i ditt tempo.
+                </p>
+                <div class="hero-cta fade-in delay-3">
+                    <a href="#kontakt" class="btn-primary">Ta kontakt</a>
+                    <a href="#prosess" class="btn-secondary">Les mer om hvordan jeg jobber</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- WAVE -->
+        <div class="wave-divider">
+            <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+                <path d="M0,40 C360,80 720,0 1440,40 L1440,60 L0,60 Z" fill="var(--warm-white)"/>
+            </svg>
+        </div>
+
+        <!-- ABOUT -->
+        <section id="om-meg">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-image-wrap fade-in">
+                        <img
+                            src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=600&q=80"
+                            alt="Varme hender holder en kopp te i mykt lys — et symbol på trygghet og omsorg"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="about-text">
+                        <p class="section-label fade-in">Om meg</p>
+                        <h2 class="fade-in delay-1">Hei, jeg heter Lena</h2>
+                        <p class="fade-in delay-2">
+                            I over ti år har jeg jobbet på krisesenter, der jeg har møtt kvinner i noen av livets mest sårbare øyeblikk. Denne erfaringen har gitt meg en dyp forståelse for hva det vil si å leve med vold — og hva som trengs for å bygge seg opp igjen.
+                        </p>
+                        <p class="fade-in delay-3">
+                            Som privat veileder kan jeg tilby noe krisesentrene ofte ikke har kapasitet til: lengre samtaleforløp, tilpasset ditt tempo, uten ventelister.
+                        </p>
+                        <p class="fade-in delay-4">
+                            Jeg har erfaring med alle faser av voldsspiralen — fra den første uroen, gjennom eskalering, til det øyeblikket du bestemmer deg for at nok er nok. Uansett hvor du er i prosessen, er du velkommen.
+                        </p>
+                        <div class="about-badges fade-in delay-5">
+                            <span class="badge">10+ års erfaring fra krisesenter</span>
+                            <span class="badge">Veileder og samtalepartner</span>
+                            <span class="badge">Kjennskap til rettigheter og hjelpesystem</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WAVE -->
+        <div class="wave-divider flip">
+            <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+                <path d="M0,40 C360,80 720,0 1440,40 L1440,60 L0,60 Z" fill="var(--oat)"/>
+            </svg>
+        </div>
+
+        <!-- SERVICES -->
+        <section id="tjenester" class="bg-oat">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label fade-in">Tjenester</p>
+                    <h2 class="fade-in delay-1">Hva jeg kan hjelpe deg med</h2>
+                </div>
+                <div class="services-grid">
+
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <h3>Samtaler og veiledning</h3>
+                        <p>Trygge, fortrolige samtaler der du kan snakke fritt om det du har opplevd. Vi jobber i ditt tempo, uten press.</p>
+                    </div>
+
+                    <div class="service-card fade-in delay-1">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                        </div>
+                        <h3>Bearbeiding og mestring</h3>
+                        <p>Hjelp til å forstå dine reaksjoner, gjenvinne kontroll og bygge nye mestringsstrategier for hverdagen.</p>
+                    </div>
+
+                    <div class="service-card fade-in delay-2">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3>Veiledning om rettigheter</h3>
+                        <p>Informasjon om dine rettigheter, hjelpetilbud og hvordan du navigerer hjelpeapparatet og det juridiske systemet.</p>
+                    </div>
+
+                    <div class="service-card fade-in delay-3">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </div>
+                        <h3>Vurdering av reaksjoner</h3>
+                        <p>Forståelse for fysiske og psykologiske reaksjoner på vold — hva som er normalt, og når du bør søke mer hjelp.</p>
+                    </div>
+
+                    <div class="service-card fade-in delay-4">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <h3>Oppfølging over tid</h3>
+                        <p>Lengre samtaleforløp som gir deg tid og rom til varig endring, uten stramme tidsrammer. Du bestemmer tempoet.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- WAVE -->
+        <div class="wave-divider">
+            <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+                <path d="M0,20 C480,70 960,-10 1440,30 L1440,60 L0,60 Z" fill="var(--warm-white)"/>
+            </svg>
+        </div>
+
+        <!-- STATISTICS -->
+        <section id="statistikk" class="bg-sage-dim">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label fade-in">Du er ikke alene</p>
+                    <h2 class="fade-in delay-1">Vold i nære relasjoner rammer mange</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item fade-in">
+                        <div class="stat-number" data-target="150000" data-prefix="" data-suffix="">0</div>
+                        <p class="stat-desc">nordmenn utsettes for vold i nære relasjoner hvert år</p>
+                    </div>
+                    <div class="stat-item fade-in delay-1">
+                        <div class="stat-number" data-target="75" data-prefix="" data-suffix="%">0</div>
+                        <p class="stat-desc">av voldsutsatte søker aldri hjelp</p>
+                    </div>
+                    <div class="stat-item fade-in delay-2">
+                        <div class="stat-number" data-target="10" data-prefix="1 av " data-suffix="">0</div>
+                        <p class="stat-desc">kvinner i Norge har opplevd alvorlig partnervold</p>
+                    </div>
+                </div>
+                <p class="stats-footer fade-in delay-3">
+                    Hvis du kjenner deg igjen, er du ikke alene. Det finnes hjelp, og det er aldri for sent å ta det første steget.
+                </p>
+                <p class="fade-in delay-3" style="text-align:center; font-size:12px; color:var(--charcoal-light); margin-top:var(--space-sm);">Kilde: Nasjonalt kunnskapssenter om vold og traumatisk stress (NKVTS)</p>
+            </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section id="prosess">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label fade-in">Slik jobber vi</p>
+                    <h2 class="fade-in delay-1">Veien videre, steg for steg</h2>
+                </div>
+                <div class="timeline">
+
+                    <div class="timeline-step fade-in">
+                        <div class="timeline-marker">1</div>
+                        <div class="timeline-content">
+                            <h3>Første kontakt</h3>
+                            <p>Du tar kontakt på den måten som passer deg — telefon, e-post eller skjema. Alt er uforpliktende og konfidensielt.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step fade-in delay-1">
+                        <div class="timeline-marker">2</div>
+                        <div class="timeline-content">
+                            <h3>Bli-kjent-samtale</h3>
+                            <p>Vi starter med en rolig samtale der du forteller så mye eller lite du ønsker. Ingen press, ingen skjemaer.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step fade-in delay-2">
+                        <div class="timeline-marker">3</div>
+                        <div class="timeline-content">
+                            <h3>Sammen lager vi en plan</h3>
+                            <p>Basert på dine behov og ønsker, legger vi opp et samtaleforløp som passer for deg og din situasjon.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step fade-in delay-3">
+                        <div class="timeline-marker">4</div>
+                        <div class="timeline-content">
+                            <h3>Samtaler i ditt tempo</h3>
+                            <p>Vi møtes regelmessig, så ofte som du trenger. Du styrer tempoet, og vi tilpasser oss underveis.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step fade-in delay-4">
+                        <div class="timeline-marker">5</div>
+                        <div class="timeline-content">
+                            <h3>Veien videre</h3>
+                            <p>Når du er klar, avslutter vi samarbeidet — eller tilpasser det til nye behov. Du er alltid velkommen tilbake.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- WAVE -->
+        <div class="wave-divider flip">
+            <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+                <path d="M0,30 C360,60 1080,0 1440,40 L1440,60 L0,60 Z" fill="var(--oat)"/>
+            </svg>
+        </div>
+
+        <!-- THRESHOLD / REASSURANCE -->
+        <section id="for-deg" class="bg-oat">
+            <div class="container">
+                <div class="threshold-content">
+                    <p class="section-label fade-in">For deg</p>
+                    <h2 class="fade-in delay-1">Du trenger ikke ha alle svarene</h2>
+                    <p class="fade-in delay-2">
+                        Mange som tar kontakt er usikre. Det er helt normalt.<br>
+                        Du trenger ikke definere det du har opplevd som «vold» for å søke hjelp.<br>
+                        Du trenger ikke ha bestemt deg for noe.<br>
+                        Du trenger bare å vite at noe ikke føles riktig.
+                    </p>
+                    <ul class="reassurance-list fade-in delay-3">
+                        <li>
+                            <span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            Du trenger ikke forberede deg
+                        </li>
+                        <li>
+                            <span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            Alt du forteller er konfidensielt
+                        </li>
+                        <li>
+                            <span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            Det finnes ingen dommer her
+                        </li>
+                        <li>
+                            <span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            Du kan ta den tiden du trenger
+                        </li>
+                        <li>
+                            <span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                            Det er aldri for sent
+                        </li>
+                    </ul>
+                    <a href="#kontakt" class="btn-primary fade-in delay-4">Ta det første steget</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section id="erfaringer">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label fade-in">Erfaringer</p>
+                    <h2 class="fade-in delay-1">Ord fra de som har vært her før</h2>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card fade-in">
+                        <blockquote>«Jeg trodde aldri noen ville forstå. Men for første gang følte jeg meg virkelig sett og hørt.»</blockquote>
+                        <cite>— Kvinne, 30-årene</cite>
+                    </div>
+                    <div class="testimonial-card fade-in delay-1">
+                        <blockquote>«Det tok lang tid før jeg turte å ta kontakt. Jeg ønsker bare at jeg hadde gjort det før.»</blockquote>
+                        <cite>— Kvinne, 40-årene</cite>
+                    </div>
+                    <div class="testimonial-card fade-in delay-2">
+                        <blockquote>«Samtalene ga meg mot til å ta grep. Jeg lærte at reaksjonene mine var helt normale.»</blockquote>
+                        <cite>— Kvinne, 50-årene</cite>
+                    </div>
+                </div>
+                <p class="testimonials-disclaimer fade-in delay-3">
+                    Av hensyn til personvern er disse sitatene generaliserte og representerer typiske erfaringer.
+                </p>
+            </div>
+        </section>
+
+        <!-- WAVE -->
+        <div class="wave-divider flip">
+            <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+                <path d="M0,20 C480,60 960,10 1440,40 L1440,60 L0,60 Z" fill="var(--sage-dim)"/>
+            </svg>
+        </div>
+
+        <!-- CONTACT -->
+        <section id="kontakt" class="contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <p class="section-label fade-in">Kontakt</p>
+                        <h2 class="fade-in delay-1">Ta det første steget</h2>
+                        <p class="fade-in delay-2">
+                            Du er velkommen til å ta kontakt for en uforpliktende samtale.
+                            Velg den måten som føles tryggest for deg.
+                        </p>
+                        <div class="contact-methods fade-in delay-3">
+                            <div class="contact-method">
+                                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                <a href="tel:+4700000000">000 00 000</a>
+                            </div>
+                            <div class="contact-method">
+                                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                <a href="mailto:kontakt@tryggveiledning.no">kontakt@tryggveiledning.no</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form fade-in delay-2">
+                        <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                            <!-- TODO: Erstatt YOUR_FORM_ID med din Formspree-ID fra formspree.io -->
+                            <div class="form-group">
+                                <label for="name">Navn <span style="color:var(--charcoal-light)">(valgfritt)</span></label>
+                                <input type="text" id="name" name="name" placeholder="Ditt fornavn">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact">E-post eller telefon</label>
+                                <input type="text" id="contact" name="contact" placeholder="Slik vi kan nå deg" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Din beskjed</label>
+                                <textarea id="message" name="message" placeholder="Fortell litt om hva du trenger hjelp med, eller bare si hei. Alt er konfidensielt." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width:100%; text-align:center;">Send melding</button>
+                            <p class="form-note">Alle henvendelser behandles konfidensielt. Du får svar innen 24 timer.</p>
+                        </form>
+                        <div class="form-success" id="formSuccess">
+                            <h3>Takk for din henvendelse</h3>
+                            <p>Jeg har mottatt meldingen din og vil kontakte deg innen 24 timer.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════
+         FOOTER
+         ═══════════════════════════════════ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Trenger du akutt hjelp?</h3>
+                    <p>Hvis du er i fare, ring nødnummeret <strong style="color:#fff">112</strong>.<br>For hjelp og veiledning, kontakt:</p>
+                    <ul class="crisis-links">
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <a href="tel:116006">Vold- og overgrepslinjen: <strong>116 006</strong> (døgnåpen)</a>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <a href="tel:02800">Politiet: <strong>02800</strong></a>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            <a href="https://www.krisesenter.com/finn-ditt-krisesenter/" target="_blank" rel="noopener noreferrer">Finn ditt krisesenter — krisesenter.com</a>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            <a href="https://dinutvei.no/" target="_blank" rel="noopener noreferrer">Dinutvei.no — nasjonal veiviser</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Om denne siden</h3>
+                    <p>
+                        Denne nettsiden tilbyr informasjon og privat veiledning for personer som er utsatt for vold i nære relasjoner. I akutte situasjoner, ring alltid nødnummeret 112.
+                    </p>
+                    <p style="margin-top: var(--space-sm);">
+                        Tjenesten er privat og erstatter ikke offentlige helsetilbud eller krisesentertjenester.
+                    </p>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Lena — Veileder for voldsutsatte</span>
+                <span class="footer-safety">Husk: Du kan slette nettleserhistorikken din etter å ha besøkt denne siden.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════
+         QUICK EXIT BUTTON
+         ═══════════════════════════════════ -->
+    <button class="quick-exit" id="quickExit" onclick="quickExit()" aria-label="Forlat siden raskt — går til VG.no">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Forlat siden
+    </button>
+
+    <!-- ═══════════════════════════════════
+         JAVASCRIPT
+         ═══════════════════════════════════ -->
+    <script>
+        // ── Quick Exit ──
+        function quickExit() {
+            window.location.replace('https://www.vg.no');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                quickExit();
+            }
+        });
+
+        // ── Safety Banner ──
+        function closeSafetyBanner() {
+            var banner = document.getElementById('safetyBanner');
+            banner.style.display = 'none';
+            sessionStorage.setItem('safetyBannerClosed', 'true');
+        }
+
+        if (sessionStorage.getItem('safetyBannerClosed') === 'true') {
+            document.getElementById('safetyBanner').style.display = 'none';
+        }
+
+        // ── Navbar Scroll Effect ──
+        var navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 20) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ── Mobile Menu ──
+        function toggleMobileMenu() {
+            var menu = document.getElementById('mobileMenu');
+            var hamburger = document.getElementById('hamburger');
+            menu.classList.toggle('open');
+            hamburger.classList.toggle('open');
+
+            var isOpen = menu.classList.contains('open');
+            hamburger.setAttribute('aria-label', isOpen ? 'Lukk meny' : 'Åpne meny');
+            hamburger.setAttribute('aria-expanded', isOpen);
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.getElementById('hamburger').classList.remove('open');
+        }
+
+        // ── Active Nav Link ──
+        var sections = document.querySelectorAll('section[id]');
+        var navLinks = document.querySelectorAll('.navbar-links a');
+
+        window.addEventListener('scroll', function() {
+            var scrollPos = window.scrollY + 100;
+            sections.forEach(function(section) {
+                var top = section.offsetTop;
+                var height = section.offsetHeight;
+                var id = section.getAttribute('id');
+                if (scrollPos >= top && scrollPos < top + height) {
+                    navLinks.forEach(function(link) {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        // ── Fade In on Scroll ──
+        var fadeElements = document.querySelectorAll('.fade-in');
+        var fadeObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        fadeElements.forEach(function(el) {
+            fadeObserver.observe(el);
+        });
+
+        // ── Statistics Counter ──
+        var statNumbers = document.querySelectorAll('.stat-number[data-target]');
+        var statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    var el = entry.target;
+                    var target = parseInt(el.getAttribute('data-target'));
+                    var prefix = el.getAttribute('data-prefix') || '';
+                    var suffix = el.getAttribute('data-suffix') || '';
+                    animateCounter(el, target, prefix, suffix);
+                    statsObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        statNumbers.forEach(function(el) {
+            statsObserver.observe(el);
+        });
+
+        function animateCounter(el, target, prefix, suffix) {
+            var duration = 1200;
+            var startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                var progress = Math.min((timestamp - startTime) / duration, 1);
+                var eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+                var current = Math.floor(eased * target);
+
+                if (target >= 1000) {
+                    el.textContent = prefix + current.toLocaleString('nb-NO') + suffix;
+                } else {
+                    el.textContent = prefix + current + suffix;
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    if (target >= 1000) {
+                        el.textContent = prefix + target.toLocaleString('nb-NO') + suffix;
+                    } else {
+                        el.textContent = prefix + target + suffix;
+                    }
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        // ── Contact Form ──
+        var contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                var action = contactForm.getAttribute('action');
+                // If Formspree ID hasn't been set, prevent submission and show demo message
+                if (action.indexOf('YOUR_FORM_ID') !== -1) {
+                    e.preventDefault();
+                    contactForm.style.display = 'none';
+                    document.getElementById('formSuccess').style.display = 'block';
+                }
+                // Otherwise, let Formspree handle the submission normally
+            });
+        }
+    </script>
+
+</body>
+</html>
